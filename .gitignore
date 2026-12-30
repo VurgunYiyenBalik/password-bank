@@ -1,0 +1,46 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+coverage/
+*.iml
+.flutter-plugins-dependencies
+pubspec_overrides.yaml
+
+# Android / Gradle
+.gradle/
+local.properties
+key.properties
+**/android/app/.cxx/
+**/android/.kotlin/
+
+# Apple
+**/Pods/
+**/xcuserdata/
+**/.symlinks/
+**/DerivedData/
+
+# Signing material — never commit
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# Vault files and plaintext exports — never commit
+*.pbvault
+password-bank-*.csv
+legacy-export*.csv
+
+# Logs
+*.log
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
