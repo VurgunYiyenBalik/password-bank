@@ -1,7 +1,7 @@
 name: Build
 
 # Every push and pull request: tests (core on all three desktop OSes, which also compiles the
-# native library there) and the app tests. Tags v*: also builds all five platforms and attaches
+# native library there) and the app tests. Tags v*: also builds the release platforms and attaches
 # them to a GitHub release.
 
 on:
@@ -64,7 +64,8 @@ jobs:
           - { target: windows, os: windows-2025 }
           - { target: linux, os: ubuntu-24.04 }
           - { target: macos, os: macos-15 }
-          - { target: android, os: ubuntu-24.04 }
+          # Android is off until the upload key secrets exist; then add:
+          # - { target: android, os: ubuntu-24.04 }
           - { target: ios, os: macos-15 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
@@ -170,4 +171,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist && sha256sum * > SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "Password Bank $GITHUB_REF_NAME" --notes "Builds for Windows, macOS, Linux, Android and iOS (unsigned). Check SHA256SUMS.txt." ./*
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "Password Bank $GITHUB_REF_NAME" --notes "Builds for Windows, macOS, Linux and iOS (unsigned). Check SHA256SUMS.txt." ./*

@@ -48,8 +48,9 @@ Windows: Developer Mode must be on (Flutter needs symlinks). Unsigned local buil
 by Smart App Control.
 
 GitHub Actions (`.github/workflows/build.yml`) runs the tests on every push and, for tags `v*`,
-builds all five platforms and attaches them to a GitHub release. Android release builds need the
-upload key secrets created by `tools/android-keystore/New-UploadKeystore.ps1`.
+builds Windows, macOS, Linux and iOS and attaches them to a GitHub release. Android is currently left
+out of releases: it needs the upload key secrets created by
+`tools/android-keystore/New-UploadKeystore.ps1`, then its line enabled in the workflow's build matrix.
 
 ## Documentation
 
